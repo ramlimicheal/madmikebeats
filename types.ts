@@ -10,6 +10,7 @@ export interface Beat {
   tags: string[];
   artworkUrl: string;
   audioUrl: string;
+  soundCloudUrl?: string; // Optional: SoundCloud track URL for embed
   price: {
     basic: number;
     premium: number;

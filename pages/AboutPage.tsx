@@ -5,13 +5,13 @@ const AboutPage: React.FC = () => {
     return (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
             <div className="text-center mb-16">
-                <h1 className="text-4xl font-extrabold tracking-tight">About Mantra</h1>
+                <h1 className="text-4xl font-extrabold tracking-tight">About Mad Mike Productions</h1>
                 <p className="mt-4 text-lg text-zinc-400 max-w-2xl mx-auto">The mind behind the music.</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-5 gap-12 items-center">
                 <div className="md:col-span-2">
-                    <img src="https://picsum.photos/seed/mantra/600/800" alt="Mantra" className="rounded-lg object-cover w-full h-full"/>
+                    <img src="https://picsum.photos/seed/madmike/600/800" alt="Mad Mike" className="rounded-lg object-cover w-full h-full"/>
                 </div>
                 <div className="md:col-span-3">
                     <h2 className="text-3xl font-bold mb-4 text-zinc-100">My Philosophy</h2>

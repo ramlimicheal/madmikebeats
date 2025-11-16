@@ -8,8 +8,8 @@ const Header: React.FC = () => {
     const [isCartOpen, setIsCartOpen] = useState(false);
     const { cartCount } = useCart();
 
-    const navLinkClasses = "px-3 py-2 rounded-md text-sm font-medium text-zinc-400 hover:text-zinc-50 transition-colors";
-    const activeNavLinkClasses = "text-zinc-50";
+    const navLinkClasses = "px-3 py-2 rounded-md text-sm font-medium text-zinc-400 hover:text-amber-500 transition-colors";
+    const activeNavLinkClasses = "text-amber-500";
 
     const NavLinks = ({ onClick }: { onClick?: () => void }) => (
         <>
@@ -30,7 +30,7 @@ const Header: React.FC = () => {
                         <div className="flex-1 flex items-center justify-start">
                             <div className="flex-shrink-0 flex items-center">
                                 <h1 className="text-xl font-bold tracking-wider">
-                                    <span className="text-white">MM</span>
+                                    <span className="bg-gradient-to-r from-amber-500 to-orange-500 bg-clip-text text-transparent">MM</span>
                                     <span className="text-zinc-400 font-light ml-2">PRODUCTIONS</span>
                                 </h1>
                             </div>
@@ -43,14 +43,14 @@ const Header: React.FC = () => {
                         <div className="flex items-center gap-4">
                             <button
                                 onClick={() => setIsCartOpen(true)}
-                                className="relative p-2 text-zinc-400 hover:text-white transition-colors"
+                                className="relative p-2 text-zinc-400 hover:text-amber-500 transition-colors"
                                 aria-label="Shopping cart"
                             >
                                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                                 </svg>
                                 {cartCount > 0 && (
-                                    <span className="absolute -top-1 -right-1 bg-purple-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
+                                    <span className="absolute -top-1 -right-1 bg-gradient-to-r from-amber-500 to-orange-500 text-black text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center shadow-lg">
                                         {cartCount}
                                     </span>
                                 )}

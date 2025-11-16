@@ -48,11 +48,11 @@ export const PricingSection: React.FC = () => {
                                 >
                                     {/* Front of card */}
                                     <div
-                                        className={`absolute w-full h-full rounded-lg p-6 flex flex-col ${
-                                            license.isDark
-                                                ? 'bg-black text-white'
-                                                : 'bg-zinc-100 text-black'
-                                        }`}
+                                        className={`absolute w-full h-full rounded-2xl p-6 flex flex-col border ${
+                                            license.isPopular
+                                                ? 'bg-gradient-to-br from-zinc-900 via-black to-zinc-900 border-amber-500/30 shadow-xl shadow-amber-500/10'
+                                                : 'bg-black border-zinc-800/50'
+                                        } hover:border-amber-500/30 transition-all duration-500`}
                                         style={{
                                             backfaceVisibility: 'hidden',
                                             WebkitBackfaceVisibility: 'hidden'
@@ -60,42 +60,42 @@ export const PricingSection: React.FC = () => {
                                     >
                                         {/* Popular Badge */}
                                         {license.isPopular && (
-                                            <div className="absolute top-3 right-3">
-                                                <span className="bg-black text-white text-[10px] font-bold px-2 py-1 rounded">
+                                            <div className="absolute top-4 right-4">
+                                                <span className="bg-gradient-to-r from-amber-500 to-orange-500 text-black text-[10px] font-bold px-3 py-1.5 rounded-full shadow-lg">
                                                     POPULAR
                                                 </span>
                                             </div>
                                         )}
 
                                         {/* Title */}
-                                        <h3 className={`text-lg font-semibold mb-6 ${license.isDark ? 'text-white' : 'text-black'}`}>
+                                        <h3 className="text-xl font-bold mb-6 text-white">
                                             {license.title}
                                         </h3>
 
                                         {/* Price */}
                                         <div className="mb-1">
-                                            <span className={`text-4xl font-bold ${license.isDark ? 'text-white' : 'text-black'}`}>
+                                            <span className="text-5xl font-bold bg-gradient-to-br from-white to-zinc-400 bg-clip-text text-transparent">
                                                 {license.price}
                                             </span>
                                         </div>
-                                        <p className={`text-xs mb-6 ${license.isDark ? 'text-gray-400' : 'text-gray-500'}`}>
+                                        <p className="text-xs mb-6 text-zinc-400">
                                             {license.priceSubtitle}
                                         </p>
 
                                         {/* Features List */}
-                                        <ul className="space-y-2 mb-6 flex-grow">
+                                        <ul className="space-y-3 mb-6 flex-grow">
                                             {license.features.map((feature, index) => (
-                                                <li key={index} className="flex items-start gap-2 text-xs">
-                                                    <span className={`mt-0.5 flex-shrink-0 text-[10px] ${
-                                                        license.isDark ? 'text-white' : 'text-black'
-                                                    }`}>
-                                                        {feature.included ? '+' : '−'}
-                                                    </span>
-                                                    <span className={`${
-                                                        feature.included
-                                                            ? license.isDark ? 'text-white' : 'text-black'
-                                                            : license.isDark ? 'text-gray-600 line-through' : 'text-gray-400 line-through'
-                                                    }`}>
+                                                <li key={index} className="flex items-start gap-3 text-sm">
+                                                    {feature.included ? (
+                                                        <svg className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
+                                                        </svg>
+                                                    ) : (
+                                                        <svg className="w-5 h-5 text-zinc-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                                                        </svg>
+                                                    )}
+                                                    <span className={feature.included ? 'text-zinc-300' : 'text-zinc-600 line-through'}>
                                                         {feature.text}
                                                     </span>
                                                 </li>
@@ -105,13 +105,9 @@ export const PricingSection: React.FC = () => {
                                         {/* Why Pick Button */}
                                         <button
                                             onClick={() => toggleFlip(license.title)}
-                                            className={`w-full py-2 rounded-full border mb-3 flex items-center justify-center gap-1.5 transition-all ${
-                                                license.isDark
-                                                    ? 'border-white/20 text-white hover:bg-white/10'
-                                                    : 'border-black/20 text-black hover:bg-black/5'
-                                            }`}
+                                            className="w-full py-2.5 rounded-lg border border-zinc-700/50 mb-3 flex items-center justify-center gap-2 transition-all text-zinc-400 hover:text-amber-500 hover:border-amber-500/30 hover:bg-amber-500/5"
                                         >
-                                            <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <circle cx="12" cy="12" r="10" strokeWidth="2"/>
                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 16v-4m0-4h.01"/>
                                             </svg>
@@ -121,9 +117,9 @@ export const PricingSection: React.FC = () => {
                                         {/* License Agreement Button */}
                                         <button
                                             className={`w-full py-3 rounded-lg text-sm font-semibold transition-all ${
-                                                license.isDark
-                                                    ? 'bg-white text-black hover:bg-gray-200'
-                                                    : 'bg-black text-white hover:bg-gray-800'
+                                                license.isPopular
+                                                    ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-black hover:from-amber-400 hover:to-orange-400 shadow-lg shadow-amber-500/20'
+                                                    : 'bg-zinc-800 text-white hover:bg-zinc-700 border border-zinc-700'
                                             }`}
                                         >
                                             License Agreement
@@ -133,11 +129,7 @@ export const PricingSection: React.FC = () => {
                                     {/* Back of card */}
                                     {license.detailedInfo && (
                                         <div
-                                            className={`absolute w-full h-full rounded-lg p-6 flex flex-col ${
-                                                license.isDark
-                                                    ? 'bg-black text-white'
-                                                    : 'bg-zinc-100 text-black'
-                                            }`}
+                                            className="absolute w-full h-full rounded-2xl p-6 flex flex-col bg-black border border-zinc-800/50"
                                             style={{
                                                 backfaceVisibility: 'hidden',
                                                 WebkitBackfaceVisibility: 'hidden',
@@ -145,22 +137,22 @@ export const PricingSection: React.FC = () => {
                                             }}
                                         >
                                             {/* Title */}
-                                            <h3 className={`text-lg font-semibold mb-4 ${license.isDark ? 'text-white' : 'text-black'}`}>
+                                            <h3 className="text-lg font-bold mb-4 text-white">
                                                 {license.title}
                                             </h3>
 
                                             {/* Who this is for */}
-                                            <h4 className={`text-sm font-semibold mb-2 ${license.isDark ? 'text-white' : 'text-black'}`}>
+                                            <h4 className="text-sm font-semibold mb-2 text-amber-500">
                                                 Who this is for
                                             </h4>
-                                            <p className={`text-xs mb-4 ${license.isDark ? 'text-gray-300' : 'text-gray-600'}`}>
+                                            <p className="text-xs mb-4 text-zinc-300 leading-relaxed">
                                                 {license.detailedInfo.whoThisIsFor}
                                             </p>
 
                                             {/* Description */}
                                             <div className="flex-grow">
                                                 {license.detailedInfo.description.map((desc, index) => (
-                                                    <p key={index} className={`text-xs mb-3 ${license.isDark ? 'text-gray-300' : 'text-gray-600'}`}>
+                                                    <p key={index} className="text-xs mb-3 text-zinc-400 leading-relaxed">
                                                         {desc}
                                                     </p>
                                                 ))}
@@ -169,11 +161,7 @@ export const PricingSection: React.FC = () => {
                                             {/* Go Back Button */}
                                             <button
                                                 onClick={() => toggleFlip(license.title)}
-                                                className={`w-full py-3 rounded-lg text-sm font-semibold transition-all mt-4 ${
-                                                    license.isDark
-                                                        ? 'bg-white text-black hover:bg-gray-200'
-                                                        : 'bg-black text-white hover:bg-gray-800'
-                                                }`}
+                                                className="w-full py-3 rounded-lg text-sm font-semibold transition-all mt-4 bg-zinc-800 text-white hover:bg-zinc-700 border border-zinc-700"
                                             >
                                                 Go back
                                             </button>

@@ -53,9 +53,9 @@ const ContactPage: React.FC = () => {
                      <div>
                         <h2 className="text-2xl font-bold mb-6">Contact Information</h2>
                         <div className="space-y-4 text-lg">
-                           <a href="mailto:contact@mantrabeats.com" className="flex items-center group">
+                           <a href="mailto:contact@madmikeproductions.com" className="flex items-center group">
                                 <svg className="w-6 h-6 mr-3 text-zinc-400 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                               <span className="text-zinc-300 group-hover:text-white">contact@mantrabeats.com</span>
+                               <span className="text-zinc-300 group-hover:text-white">contact@madmikeproductions.com</span>
                            </a>
                         </div>
                     </div>

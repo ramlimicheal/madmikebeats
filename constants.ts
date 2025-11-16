@@ -5,7 +5,7 @@ export const BEATS: Beat[] = [
   {
     id: 1,
     title: 'Neon Dreams',
-    artist: 'Mantra',
+    artist: 'Mad Mike',
     bpm: 140,
     key: 'C# Minor',
     genre: 'Trap',
@@ -13,12 +13,13 @@ export const BEATS: Beat[] = [
     tags: ['synth', '808', 'dark'],
     artworkUrl: 'https://picsum.photos/seed/neon/500/500',
     audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+    soundCloudUrl: 'https://soundcloud.com/YOUR_ACCOUNT/neon-dreams', // Replace with your actual SoundCloud track URL
     price: { basic: 30, premium: 80, exclusive: 300 },
   },
   {
     id: 2,
     title: 'Midnight Drive',
-    artist: 'Mantra',
+    artist: 'Mad Mike',
     bpm: 90,
     key: 'F Minor',
     genre: 'Lo-Fi',
@@ -26,12 +27,13 @@ export const BEATS: Beat[] = [
     tags: ['relax', 'study', 'vinyl'],
     artworkUrl: 'https://picsum.photos/seed/midnight/500/500',
     audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+    soundCloudUrl: 'https://soundcloud.com/YOUR_ACCOUNT/midnight-drive', // Replace with your actual SoundCloud track URL
     price: { basic: 25, premium: 70, exclusive: 250 },
   },
   {
     id: 3,
     title: 'Sunrise',
-    artist: 'Mantra',
+    artist: 'Mad Mike',
     bpm: 120,
     key: 'G Major',
     genre: 'R&B',
@@ -39,12 +41,13 @@ export const BEATS: Beat[] = [
     tags: ['soulful', 'piano', 'smooth'],
     artworkUrl: 'https://picsum.photos/seed/sunrise/500/500',
     audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+    soundCloudUrl: 'https://soundcloud.com/YOUR_ACCOUNT/sunrise', // Replace with your actual SoundCloud track URL
     price: { basic: 35, premium: 90, exclusive: 400 },
   },
   {
     id: 4,
     title: 'After Hours',
-    artist: 'Mantra',
+    artist: 'Mad Mike',
     bpm: 125,
     key: 'A Minor',
     genre: 'Drill',
@@ -52,12 +55,13 @@ export const BEATS: Beat[] = [
     tags: ['uk', 'hard', 'bass'],
     artworkUrl: 'https://picsum.photos/seed/hours/500/500',
     audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
+    soundCloudUrl: 'https://soundcloud.com/YOUR_ACCOUNT/after-hours', // Replace with your actual SoundCloud track URL
     price: { basic: 30, premium: 80, exclusive: 350 },
   },
   {
     id: 5,
     title: 'Lost Tapes',
-    artist: 'Mantra',
+    artist: 'Mad Mike',
     bpm: 85,
     key: 'D Minor',
     genre: 'Boom Bap',
@@ -65,12 +69,13 @@ export const BEATS: Beat[] = [
     tags: ['90s', 'classic', 'drums'],
     artworkUrl: 'https://picsum.photos/seed/tapes/500/500',
     audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
+    soundCloudUrl: 'https://soundcloud.com/YOUR_ACCOUNT/lost-tapes', // Replace with your actual SoundCloud track URL
     price: { basic: 25, premium: 70, exclusive: 250 },
   },
   {
     id: 6,
     title: 'Velocity',
-    artist: 'Mantra',
+    artist: 'Mad Mike',
     bpm: 150,
     key: 'E Minor',
     genre: 'Trap',
@@ -78,6 +83,7 @@ export const BEATS: Beat[] = [
     tags: ['aggressive', 'synth', 'fast'],
     artworkUrl: 'https://picsum.photos/seed/velocity/500/500',
     audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
+    soundCloudUrl: 'https://soundcloud.com/YOUR_ACCOUNT/velocity', // Replace with your actual SoundCloud track URL
     price: { basic: 40, premium: 100, exclusive: 500 },
   },
 ];

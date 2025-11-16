@@ -5,6 +5,7 @@ import { usePlayer } from '../contexts/PlayerContext';
 import { useCart } from '../contexts/CartContext';
 import BeatCard from '../components/BeatCard';
 import { ShineBorder } from '../components/ui/shine-border';
+import { SoundCloudEmbed } from '../components/SoundCloudEmbed';
 
 const PlayIcon = () => <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6 mr-2"><path fillRule="evenodd" d="M4.5 5.653c0-1.426 1.529-2.33 2.779-1.643l11.54 6.647c1.295.742 1.295 2.545 0 3.286L7.279 20.99c-1.25.717-2.779-.217-2.779-1.643V5.653z" clipRule="evenodd" /></svg>;
 const PauseIcon = () => <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6 mr-2"><path fillRule="evenodd" d="M6.75 5.25a.75.75 0 00-.75.75v12c0 .414.336.75.75.75h3a.75.75 0 00.75-.75v-12a.75.75 0 00-.75-.75h-3zm7.5 0a.75.75 0 00-.75.75v12c0 .414.336.75.75.75h3a.75.75 0 00.75-.75v-12a.75.75 0 00-.75-.75h-3z" clipRule="evenodd" /></svg>;
@@ -45,14 +46,26 @@ const BeatDetailPage: React.FC = () => {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
                 {/* Left Column: Artwork & Info */}
                 <div className="lg:col-span-1">
-                    <img src={beat.artworkUrl} alt={beat.title} className="w-full rounded-lg shadow-lg mb-8" />
-                     <button 
-                        onClick={handlePlayClick}
-                        className="w-full flex items-center justify-center bg-white text-black font-bold px-8 py-3 rounded-md hover:bg-zinc-200 transition-colors"
-                    >
-                        {isCurrentlyPlaying ? <PauseIcon /> : <PlayIcon />}
-                        {isCurrentlyPlaying ? 'Pause' : 'Play'}
-                    </button>
+                    <img src={beat.artworkUrl} alt={beat.title} className="w-full rounded-lg shadow-lg mb-6" />
+                    
+                    {/* SoundCloud Player */}
+                    {beat.soundCloudUrl ? (
+                        <div className="mb-6">
+                            <SoundCloudEmbed 
+                                url={beat.soundCloudUrl} 
+                                height={166}
+                                color="fbbf24"
+                            />
+                        </div>
+                    ) : (
+                        <button 
+                            onClick={handlePlayClick}
+                            className="w-full flex items-center justify-center bg-white text-black font-bold px-8 py-3 rounded-md hover:bg-zinc-200 transition-colors mb-6"
+                        >
+                            {isCurrentlyPlaying ? <PauseIcon /> : <PlayIcon />}
+                            {isCurrentlyPlaying ? 'Pause' : 'Play'}
+                        </button>
+                    )}
                     <div className="relative overflow-hidden mt-8 bg-zinc-900 p-6 rounded-lg">
                         <ShineBorder />
                         <h3 className="text-xl font-bold mb-4 text-zinc-100">Beat Info</h3>

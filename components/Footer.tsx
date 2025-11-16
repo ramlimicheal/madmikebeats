@@ -25,7 +25,7 @@ const Footer: React.FC = () => {
                          <SocialIcon href="#" path="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0C.89 3.42 0 4.284 0 7.742v8.516c0 3.458.89 4.322 4.385 4.558 3.6.245 11.626.246 15.23 0 3.495-.236 4.385-1.099 4.385-4.558V7.742c0-3.458-.89-4.322-4.385-4.558zM8 15.5V8.5l6.5 3.5-6.5 3.5z"/>
                      </div>
                     <div className="mt-8 md:mt-0 md:order-1">
-                        <p className="text-center text-sm text-zinc-500">&copy; {new Date().getFullYear()} Mantra Beats. All rights reserved.</p>
+                        <p className="text-center text-sm text-zinc-500">&copy; {new Date().getFullYear()} Mad Mike Productions. All rights reserved.</p>
                     </div>
                 </div>
                 </div>

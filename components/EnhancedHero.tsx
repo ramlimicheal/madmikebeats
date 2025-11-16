@@ -314,7 +314,7 @@ export const EnhancedHero: React.FC = () => {
             <div className="relative w-full">
               <img
                 src="/hero.png"
-                alt="Mantra Beats Hero"
+                alt="Mad Mike Productions Hero"
                 className="w-full h-auto max-h-[700px] lg:max-h-[800px] object-contain"
               />
               {/* Clean fadeout gradient overlay - left and bottom */}
