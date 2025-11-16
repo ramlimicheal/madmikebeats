@@ -10,7 +10,7 @@ export const BentoGrid: React.FC<BentoGridProps> = ({ children, className }) => 
   return (
     <div
       className={cn(
-        "grid w-full auto-rows-[22rem] grid-cols-3 gap-4",
+        "grid w-full auto-rows-[20rem] grid-cols-3 gap-5",
         className
       )}
     >
@@ -57,25 +57,25 @@ export const BentoCard: React.FC<BentoCardProps> = ({
       </div>
 
       {/* Content */}
-      <div className="relative z-10 flex flex-col justify-between h-full p-8">
-        <div className="flex flex-col gap-4">
-          <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-amber-500/20 to-orange-500/20 border border-amber-500/30 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-            <Icon className="h-7 w-7 text-amber-500" />
+      <div className="relative z-10 flex flex-col justify-between h-full p-6">
+        <div className="flex flex-col gap-3">
+          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500/20 to-orange-500/20 border border-amber-500/30 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+            <Icon className="h-6 w-6 text-amber-500" />
           </div>
           
-          <div>
-            <h3 className="text-2xl font-bold text-white mb-2 group-hover:text-amber-500 transition-colors duration-300">
+          <div className="space-y-1.5">
+            <h3 className="text-lg font-bold text-white leading-tight group-hover:text-amber-500 transition-colors duration-300">
               {name}
             </h3>
-            <p className="text-zinc-400 text-base leading-relaxed">{description}</p>
+            <p className="text-zinc-400 text-sm leading-relaxed">{description}</p>
           </div>
         </div>
 
         {href && cta && (
-          <div className="mt-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <div className="mt-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
             <a
               href={href}
-              className="inline-flex items-center gap-2 text-sm font-medium text-amber-500 hover:text-amber-400 transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-medium text-amber-500 hover:text-amber-400 transition-colors"
             >
               {cta}
               <span className="group-hover:translate-x-1 transition-transform duration-300">→</span>
