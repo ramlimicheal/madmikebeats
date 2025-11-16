@@ -1,417 +1,390 @@
 import React, { useState } from 'react';
-import { ShineBorder } from '../components/ui/shine-border';
-import { FaqItem } from '../types';
+import { motion } from 'framer-motion';
 
-const MIXING_MASTERING_FAQ: FaqItem[] = [
-    { question: 'What\'s the difference between mixing and mastering?', answer: 'Mixing is the process of balancing individual tracks, adjusting levels, EQ, compression, and effects. Mastering is the final polish - optimizing the overall sound, ensuring consistency across tracks, and preparing for distribution.' },
-    { question: 'How long does the process take?', answer: 'Mixing typically takes 3-5 days per song, mastering 1-2 days. Rush delivery is available for an additional fee. You\'ll receive updates throughout the process.' },
-    { question: 'How many revisions do I get?', answer: 'All packages include 2 rounds of revisions. Additional revisions can be purchased if needed. We want you to be 100% satisfied with the final product.' },
-    { question: 'What file formats do you accept?', answer: 'We accept WAV, AIFF, and high-quality MP3 files. For mixing, please provide stems/individual tracks. For mastering, provide your final stereo mix.' },
-    { question: 'Do I need to provide reference tracks?', answer: 'While not required, reference tracks help us understand your vision and desired sound. They\'re highly recommended for best results.' },
-];
+const CheckIcon = () => (
+    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+    </svg>
+);
 
-const FaqAccordionItem: React.FC<{ item: FaqItem }> = ({ item }) => {
-    const [isOpen, setIsOpen] = useState(false);
-    return (
-        <div className="border-b border-zinc-800">
-            <h2>
-                <button
-                    onClick={() => setIsOpen(!isOpen)}
-                    className="flex justify-between items-center w-full py-4 text-left text-sm font-medium"
-                    aria-expanded={isOpen}
-                >
-                    <span className="text-zinc-100">{item.question}</span>
-                    <svg className={`w-4 h-4 transform transition-transform text-zinc-400 ${isOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
-                </button>
-            </h2>
-            <div className={`grid transition-all duration-300 ease-in-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
-                <div className="overflow-hidden">
-                    <div className="pb-4 pr-8">
-                        <p className="text-zinc-400 text-xs">{item.answer}</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    );
-}
+const MusicIcon = () => (
+    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+    </svg>
+);
 
-const ServiceCard: React.FC<{
-    title: string;
-    price: string;
-    priceSubtitle?: string;
-    features: string[];
-    isPopular?: boolean;
-    turnaround: string;
-}> = ({ title, price, priceSubtitle, features, isPopular, turnaround }) => {
-    return (
-        <div className={`relative overflow-hidden bg-zinc-900 rounded-lg p-6 ${isPopular ? 'ring-2 ring-white' : ''}`}>
-            <ShineBorder />
-            {isPopular && (
-                <div className="absolute top-4 right-4">
-                    <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-white text-black">
-                        Most Popular
-                    </span>
-                </div>
-            )}
-            <div className="mb-6">
-                <h3 className="text-xl font-semibold text-white mb-2">{title}</h3>
-                <div className="flex items-baseline gap-2">
-                    <span className="text-3xl font-bold text-white">{price}</span>
-                    {priceSubtitle && <span className="text-sm text-zinc-400">{priceSubtitle}</span>}
-                </div>
-                <p className="text-xs text-zinc-500 mt-1">{turnaround}</p>
-            </div>
-            <ul className="space-y-3 mb-6">
-                {features.map((feature, index) => (
-                    <li key={index} className="flex items-start gap-2 text-sm text-zinc-300">
-                        <svg className="w-5 h-5 text-white flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                        </svg>
-                        <span>{feature}</span>
-                    </li>
-                ))}
-            </ul>
-            <button className="w-full bg-white text-black font-semibold text-sm py-2.5 rounded-md hover:bg-zinc-200 transition-colors">
-                Get Started
-            </button>
-        </div>
-    );
-};
+const SettingsIcon = () => (
+    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+    </svg>
+);
+
+const HeadphonesIcon = () => (
+    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
+    </svg>
+);
+
+const AwardIcon = () => (
+    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+    </svg>
+);
+
+const ClockIcon = () => (
+    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+);
 
 const MixMasteringPage: React.FC = () => {
+    const [selectedPackage, setSelectedPackage] = useState<string | null>(null);
+
+    const portfolioItems = [
+        { id: 1, image: '/Beat.png', title: 'Hip Hop Mix' },
+        { id: 2, image: '/hero.png', title: 'R&B Master' },
+        { id: 3, image: '/Beat.png', title: 'Pop Production' },
+        { id: 4, image: '/hero.png', title: 'Trap Mix' },
+    ];
+
+    const features = [
+        {
+            icon: <SettingsIcon />,
+            title: 'Address the issues in your music',
+            description: 'We analyze and fix problematic frequencies, timing issues, and dynamic imbalances to ensure your track sounds professional.'
+        },
+        {
+            icon: <HeadphonesIcon />,
+            title: 'A tailored approach',
+            description: 'Every project is unique. We customize our mixing and mastering process to match your artistic vision and genre requirements.'
+        },
+        {
+            icon: <AwardIcon />,
+            title: 'Creativity first',
+            description: 'Technical excellence meets creative artistry. We enhance your music while preserving the emotion and energy of your performance.'
+        }
+    ];
+
+    const packages = [
+        {
+            name: 'Mixing',
+            price: '$150',
+            period: 'per track',
+            turnaround: '3-5 days',
+            features: [
+                'Professional stereo mix',
+                'Vocal tuning & timing',
+                'EQ & compression',
+                'Effects & automation',
+                '2 revisions included',
+                'WAV file delivery'
+            ]
+        },
+        {
+            name: 'Mastering',
+            price: '$75',
+            period: 'per track',
+            turnaround: '1-2 days',
+            features: [
+                'Loudness optimization',
+                'Frequency balancing',
+                'Stereo enhancement',
+                'Format conversion',
+                '2 revisions included',
+                'Multiple formats'
+            ]
+        },
+        {
+            name: 'Mix + Master',
+            price: '$200',
+            period: 'per track',
+            turnaround: '5-7 days',
+            popular: true,
+            features: [
+                'Full mixing service',
+                'Professional mastering',
+                'Streaming ready',
+                'Radio quality',
+                '3 revisions included',
+                'All formats included',
+                'Priority support'
+            ]
+        }
+    ];
+
+    const howItWorks = [
+        {
+            icon: <CheckIcon />,
+            title: 'Fast Turnaround',
+            description: 'Get your professionally mixed and mastered tracks back quickly without compromising quality.'
+        },
+        {
+            icon: <ClockIcon />,
+            title: 'Revisions & Feedback',
+            description: 'Multiple revision rounds included to ensure you get exactly the sound you\'re looking for.'
+        },
+        {
+            icon: <AwardIcon />,
+            title: 'Highest Quality',
+            description: 'Industry-standard tools and techniques used by professionals to deliver radio-ready tracks.'
+        }
+    ];
+
     return (
-        <div>
+        <div className="bg-zinc-950">
             {/* Hero Section */}
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                <div className="text-center mb-12">
-                    <h1 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">
-                        Professional Mix & Mastering
-                    </h1>
-                    <p className="mt-3 text-base text-zinc-400 max-w-3xl mx-auto">
-                        Take your music to the next level with industry-standard mixing and mastering services.
-                        Get radio-ready sound that competes with major releases.
-                    </p>
+            <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
+                {/* Background Image with Overlay */}
+                <div className="absolute inset-0">
+                    <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-zinc-950 z-10" />
+                    <img 
+                        src="/hero.png" 
+                        alt="Mixing Studio" 
+                        className="w-full h-full object-cover opacity-30"
+                    />
                 </div>
 
-                {/* Services Overview */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-                    <div className="text-center">
-                        <div className="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
-                            </svg>
-                        </div>
-                        <h3 className="text-lg font-semibold text-white mb-2">Mixing</h3>
-                        <p className="text-sm text-zinc-400">
-                            Balance, EQ, compression, and creative processing to make your tracks shine
-                        </p>
-                    </div>
-                    <div className="text-center">
-                        <div className="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-                            </svg>
-                        </div>
-                        <h3 className="text-lg font-semibold text-white mb-2">Mastering</h3>
-                        <p className="text-sm text-zinc-400">
-                            Final polish, loudness optimization, and preparation for all streaming platforms
-                        </p>
-                    </div>
-                    <div className="text-center">
-                        <div className="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                            </svg>
-                        </div>
-                        <h3 className="text-lg font-semibold text-white mb-2">Full Package</h3>
-                        <p className="text-sm text-zinc-400">
-                            Complete mix and mastering service for the best results and value
-                        </p>
-                    </div>
+                {/* Content */}
+                <div className="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <motion.h1 
+                        initial={{ opacity: 0, y: 30 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8 }}
+                        className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight"
+                    >
+                        Professional online mixing<br />
+                        and mastering services
+                    </motion.h1>
+                    <motion.p 
+                        initial={{ opacity: 0, y: 30 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8, delay: 0.2 }}
+                        className="text-lg text-zinc-300 mb-8 max-w-2xl mx-auto"
+                    >
+                        Transform your recordings into radio-ready tracks. Expert mixing and mastering at an affordable price.
+                    </motion.p>
+                    <motion.button
+                        initial={{ opacity: 0, y: 30 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8, delay: 0.4 }}
+                        className="px-8 py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-black font-semibold rounded-lg hover:from-amber-400 hover:to-amber-500 transition-all duration-300 shadow-lg shadow-amber-500/30"
+                    >
+                        Get Started
+                    </motion.button>
                 </div>
-            </div>
+            </section>
 
-            {/* Pricing Section */}
-            <div className="bg-zinc-950/50 py-16">
+            {/* Portfolio Gallery */}
+            <section className="py-16 bg-zinc-950">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-12">
-                        <h2 className="text-2xl md:text-3xl font-semibold tracking-tight mb-3">Service Packages</h2>
-                        <p className="text-sm text-zinc-400">Choose the service that fits your needs</p>
+                        <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Recent Work</h2>
+                        <p className="text-zinc-400">Projects we've worked on</p>
+                    </div>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        {portfolioItems.map((item, index) => (
+                            <motion.div
+                                key={item.id}
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.5, delay: index * 0.1 }}
+                                viewport={{ once: true }}
+                                className="group relative aspect-square rounded-lg overflow-hidden border border-zinc-800 hover:border-amber-500/30 transition-all duration-300"
+                            >
+                                <img 
+                                    src={item.image} 
+                                    alt={item.title} 
+                                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                    <div className="absolute bottom-4 left-4">
+                                        <p className="text-white font-semibold">{item.title}</p>
+                                    </div>
+                                </div>
+                            </motion.div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* Your Sound, Our Expertise */}
+            <section className="py-20 bg-zinc-900">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="text-center mb-16">
+                        <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+                            Your sound,<br />our expertise
+                        </h2>
+                        <p className="text-zinc-400 max-w-2xl mx-auto">
+                            We use state-of-the-art technology to deliver professional mixing and mastering services that bring your music to life.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            {/* Feature Cards */}
+            <section className="py-16 bg-zinc-950">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        {features.map((feature, index) => (
+                            <motion.div
+                                key={index}
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.5, delay: index * 0.1 }}
+                                viewport={{ once: true }}
+                                className="bg-zinc-900 border border-zinc-800 rounded-lg p-6 hover:border-amber-500/30 transition-all duration-300"
+                            >
+                                <div className="text-amber-500 mb-4">{feature.icon}</div>
+                                <h3 className="text-xl font-bold text-white mb-3">{feature.title}</h3>
+                                <p className="text-zinc-400 text-sm">{feature.description}</p>
+                            </motion.div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* State of the Art Technology */}
+            <section className="py-20 bg-zinc-900">
+                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <motion.div
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8 }}
+                        viewport={{ once: true }}
+                    >
+                        <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+                            State of the art<br />technology
+                        </h2>
+                        <p className="text-zinc-400 mb-8 max-w-2xl mx-auto">
+                            We use state of the art technology to achieve a modern studio standard.
+                        </p>
+                        <button className="px-8 py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-black font-semibold rounded-lg hover:from-amber-400 hover:to-amber-500 transition-all duration-300 shadow-lg shadow-amber-500/30">
+                            Learn More
+                        </button>
+                    </motion.div>
+                </div>
+            </section>
+
+            {/* Platform Compatibility */}
+            <section className="py-16 bg-zinc-950">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="text-center mb-12">
+                        <h3 className="text-2xl font-bold text-white mb-4">Streamlined for all Major Platforms</h3>
+                        <p className="text-zinc-400">Your tracks will sound perfect on every streaming service</p>
+                    </div>
+                    <div className="flex flex-wrap justify-center items-center gap-8 opacity-50">
+                        <MusicIcon />
+                        <HeadphonesIcon />
+                        <SettingsIcon />
+                    </div>
+                </div>
+            </section>
+
+            {/* How It Works */}
+            <section className="py-20 bg-white">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="text-center mb-16">
+                        <h2 className="text-4xl md:text-5xl font-bold text-black mb-4">How it works</h2>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        <ServiceCard
-                            title="Mixing Only"
-                            price="$150"
-                            priceSubtitle="per song"
-                            turnaround="3-5 business days"
-                            features={[
-                                'Professional stereo mix',
-                                'Vocal tuning & timing',
-                                'EQ, compression & effects',
-                                'Level balancing',
-                                'Stereo enhancement',
-                                '2 rounds of revisions',
-                                'Hi-res WAV file delivery'
-                            ]}
-                        />
-                        <ServiceCard
-                            title="Mix + Master"
-                            price="$250"
-                            priceSubtitle="per song"
-                            turnaround="5-7 business days"
-                            isPopular={true}
-                            features={[
-                                'Everything in Mixing package',
-                                'Professional mastering',
-                                'Loudness optimization',
-                                'Streaming platform ready',
-                                'Multiple format delivery',
-                                '3 rounds of revisions',
-                                'DDP & stems included',
-                                'Radio-ready quality'
-                            ]}
-                        />
-                        <ServiceCard
-                            title="Mastering Only"
-                            price="$75"
-                            priceSubtitle="per song"
-                            turnaround="1-2 business days"
-                            features={[
-                                'Professional mastering',
-                                'Loudness optimization',
-                                'EQ & compression',
-                                'Stereo enhancement',
-                                'Format conversion',
-                                '2 rounds of revisions',
-                                'Multiple format delivery'
-                            ]}
-                        />
+                        {howItWorks.map((step, index) => (
+                            <div key={index} className="text-center">
+                                <div className="inline-flex items-center justify-center w-16 h-16 bg-black text-white rounded-full mb-4">
+                                    {step.icon}
+                                </div>
+                                <h3 className="text-xl font-bold text-black mb-3">{step.title}</h3>
+                                <p className="text-gray-600">{step.description}</p>
+                            </div>
+                        ))}
                     </div>
 
-                    {/* Album Packages */}
-                    <div className="mt-12 text-center">
-                        <div className="relative overflow-hidden bg-zinc-900 rounded-lg p-8 max-w-4xl mx-auto">
-                            <ShineBorder />
-                            <h3 className="text-xl font-semibold text-white mb-3">Album Packages Available</h3>
-                            <p className="text-sm text-zinc-400 mb-4">
-                                Working on a full project? Get discounted rates for albums and EPs.
+                    {/* Process Steps */}
+                    <div className="mt-16 space-y-8">
+                        <div className="border-l-4 border-amber-500 pl-8 py-4">
+                            <h4 className="text-2xl font-bold text-black mb-2">Purchase a package</h4>
+                            <p className="text-gray-600">
+                                Pick one of the packages below and make the purchase. You will instantly receive the booking form via email.
                             </p>
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
-                                <div>
-                                    <div className="text-2xl font-bold text-white mb-1">EP (4-6 songs)</div>
-                                    <div className="text-zinc-300">Save 15%</div>
-                                </div>
-                                <div>
-                                    <div className="text-2xl font-bold text-white mb-1">Album (7-12 songs)</div>
-                                    <div className="text-zinc-300">Save 20%</div>
-                                </div>
-                                <div>
-                                    <div className="text-2xl font-bold text-white mb-1">Album (13+ songs)</div>
-                                    <div className="text-zinc-300">Save 25%</div>
-                                </div>
-                            </div>
+                        </div>
+                        <div className="border-l-4 border-amber-500 pl-8 py-4">
+                            <h4 className="text-2xl font-bold text-black mb-2">Send audio files and info</h4>
+                            <p className="text-gray-600">
+                                Fill out the booking form and provide your audio files and references. We'll review your submission and start working.
+                            </p>
                         </div>
                     </div>
                 </div>
-            </div>
+            </section>
 
-            {/* Process Section */}
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-                <div className="text-center mb-12">
-                    <h2 className="text-2xl md:text-3xl font-semibold tracking-tight mb-3">How It Works</h2>
-                    <p className="text-sm text-zinc-400">Simple, straightforward process</p>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-                    <div className="text-center">
-                        <div className="w-12 h-12 bg-white text-black rounded-full flex items-center justify-center mx-auto mb-4 font-bold text-lg">
-                            1
-                        </div>
-                        <h3 className="text-base font-semibold text-white mb-2">Submit Your Tracks</h3>
-                        <p className="text-sm text-zinc-400">
-                            Upload your files and provide reference tracks if you have them
-                        </p>
-                    </div>
-                    <div className="text-center">
-                        <div className="w-12 h-12 bg-white text-black rounded-full flex items-center justify-center mx-auto mb-4 font-bold text-lg">
-                            2
-                        </div>
-                        <h3 className="text-base font-semibold text-white mb-2">We Get to Work</h3>
-                        <p className="text-sm text-zinc-400">
-                            Professional mixing/mastering with industry-standard tools
-                        </p>
-                    </div>
-                    <div className="text-center">
-                        <div className="w-12 h-12 bg-white text-black rounded-full flex items-center justify-center mx-auto mb-4 font-bold text-lg">
-                            3
-                        </div>
-                        <h3 className="text-base font-semibold text-white mb-2">Review & Revise</h3>
-                        <p className="text-sm text-zinc-400">
-                            Listen to your mix and request changes if needed
-                        </p>
-                    </div>
-                    <div className="text-center">
-                        <div className="w-12 h-12 bg-white text-black rounded-full flex items-center justify-center mx-auto mb-4 font-bold text-lg">
-                            4
-                        </div>
-                        <h3 className="text-base font-semibold text-white mb-2">Final Delivery</h3>
-                        <p className="text-sm text-zinc-400">
-                            Receive your mastered tracks ready for release
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            {/* FAQ & Contact Section */}
-            <div className="bg-zinc-950/50 py-16">
+            {/* Pricing Packages */}
+            <section className="py-20 bg-zinc-950">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-                        <div>
-                            <h2 className="text-xl font-semibold mb-6">Frequently Asked Questions</h2>
-                            <div className="space-y-0">
-                                {MIXING_MASTERING_FAQ.map((item, index) => (
-                                    <FaqAccordionItem key={index} item={item} />
-                                ))}
-                            </div>
-                        </div>
-                        <div>
-                            <h2 className="text-xl font-semibold mb-6">Get Started Today</h2>
-                            <div className="relative overflow-hidden bg-zinc-900 p-6 rounded-lg">
-                                <ShineBorder />
-                                <p className="text-zinc-400 text-sm mb-5">
-                                    Ready to elevate your sound? Fill out the form below and we'll get back to you within 24 hours.
-                                </p>
-                                <form className="space-y-3">
-                                    <div>
-                                        <label htmlFor="name" className="sr-only">Name</label>
-                                        <input
-                                            type="text"
-                                            name="name"
-                                            id="name"
-                                            placeholder="Your Name"
-                                            className="w-full h-9 px-3 text-sm rounded-md bg-zinc-800 text-white border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-white"
-                                        />
+                    <div className="text-center mb-16">
+                        <h2 className="text-4xl font-bold text-white mb-4">Choose Your Package</h2>
+                        <p className="text-zinc-400">Professional services at competitive prices</p>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        {packages.map((pkg, index) => (
+                            <motion.div
+                                key={index}
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.5, delay: index * 0.1 }}
+                                viewport={{ once: true }}
+                                className={`relative bg-zinc-900 border ${pkg.popular ? 'border-amber-500' : 'border-zinc-800'} rounded-lg p-8 hover:border-amber-500/50 transition-all duration-300`}
+                            >
+                                {pkg.popular && (
+                                    <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+                                        <span className="bg-gradient-to-r from-amber-500 to-amber-600 text-black text-xs font-bold px-4 py-1 rounded-full">
+                                            MOST POPULAR
+                                        </span>
                                     </div>
-                                    <div>
-                                        <label htmlFor="email" className="sr-only">Email</label>
-                                        <input
-                                            type="email"
-                                            name="email"
-                                            id="email"
-                                            placeholder="Your Email"
-                                            className="w-full h-9 px-3 text-sm rounded-md bg-zinc-800 text-white border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-white"
-                                        />
-                                    </div>
-                                    <div>
-                                        <label htmlFor="service" className="sr-only">Service</label>
-                                        <select
-                                            name="service"
-                                            id="service"
-                                            className="w-full h-9 px-3 text-sm rounded-md bg-zinc-800 text-white border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-white"
-                                        >
-                                            <option value="">Select a service</option>
-                                            <option value="mixing">Mixing Only</option>
-                                            <option value="mastering">Mastering Only</option>
-                                            <option value="both">Mix + Master</option>
-                                            <option value="album">Album Package</option>
-                                        </select>
-                                    </div>
-                                    <div>
-                                        <label htmlFor="tracks" className="sr-only">Number of Tracks</label>
-                                        <input
-                                            type="number"
-                                            name="tracks"
-                                            id="tracks"
-                                            placeholder="Number of Tracks"
-                                            min="1"
-                                            className="w-full h-9 px-3 text-sm rounded-md bg-zinc-800 text-white border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-white"
-                                        />
-                                    </div>
-                                    <div>
-                                        <label htmlFor="message" className="sr-only">Message</label>
-                                        <textarea
-                                            name="message"
-                                            id="message"
-                                            rows={4}
-                                            placeholder="Tell us about your project..."
-                                            className="w-full px-3 py-2 text-sm rounded-md bg-zinc-800 text-white border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-white"
-                                        ></textarea>
-                                    </div>
-                                    <button
-                                        type="submit"
-                                        className="w-full bg-white text-black font-semibold text-sm py-2.5 rounded-md hover:bg-zinc-200 transition-colors"
-                                    >
-                                        Request Quote
-                                    </button>
-                                </form>
-                            </div>
-                        </div>
+                                )}
+                                <h3 className="text-2xl font-bold text-white mb-2">{pkg.name}</h3>
+                                <div className="mb-4">
+                                    <span className="text-4xl font-bold text-white">{pkg.price}</span>
+                                    <span className="text-zinc-400 ml-2">{pkg.period}</span>
+                                </div>
+                                <p className="text-sm text-zinc-500 mb-6">Turnaround: {pkg.turnaround}</p>
+                                <ul className="space-y-3 mb-8">
+                                    {pkg.features.map((feature, idx) => (
+                                        <li key={idx} className="flex items-start gap-2 text-sm text-zinc-300">
+                                            <span className="text-amber-500 mt-0.5"><CheckIcon /></span>
+                                            <span>{feature}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                                <button 
+                                    onClick={() => setSelectedPackage(pkg.name)}
+                                    className={`w-full py-3 rounded-lg font-semibold transition-all duration-300 ${
+                                        pkg.popular 
+                                            ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-black hover:from-amber-400 hover:to-amber-500 shadow-lg shadow-amber-500/30'
+                                            : 'bg-white text-black hover:bg-zinc-200'
+                                    }`}
+                                >
+                                    Get Started
+                                </button>
+                            </motion.div>
+                        ))}
                     </div>
                 </div>
-            </div>
+            </section>
 
-            {/* What You Get Section */}
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-                <div className="text-center mb-12">
-                    <h2 className="text-2xl md:text-3xl font-semibold tracking-tight mb-3">What You Get</h2>
+            {/* CTA Section */}
+            <section className="py-20 bg-zinc-900">
+                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+                        Ready to elevate your sound?
+                    </h2>
+                    <p className="text-zinc-400 mb-8">
+                        Get professional mixing and mastering services that will take your music to the next level
+                    </p>
+                    <button className="px-8 py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-black font-semibold rounded-lg hover:from-amber-400 hover:to-amber-500 transition-all duration-300 shadow-lg shadow-amber-500/30">
+                        Contact Us Today
+                    </button>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <div className="bg-zinc-900 p-6 rounded-lg border border-zinc-800">
-                        <div className="text-white mb-3">
-                            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            </svg>
-                        </div>
-                        <h3 className="text-base font-semibold text-white mb-2">Industry Standard Quality</h3>
-                        <p className="text-sm text-zinc-400">Mixing and mastering that meets professional broadcast standards</p>
-                    </div>
-                    <div className="bg-zinc-900 p-6 rounded-lg border border-zinc-800">
-                        <div className="text-white mb-3">
-                            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            </svg>
-                        </div>
-                        <h3 className="text-base font-semibold text-white mb-2">Fast Turnaround</h3>
-                        <p className="text-sm text-zinc-400">Quick delivery without compromising on quality</p>
-                    </div>
-                    <div className="bg-zinc-900 p-6 rounded-lg border border-zinc-800">
-                        <div className="text-white mb-3">
-                            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-                            </svg>
-                        </div>
-                        <h3 className="text-base font-semibold text-white mb-2">Revisions Included</h3>
-                        <p className="text-sm text-zinc-400">Multiple revision rounds to ensure your complete satisfaction</p>
-                    </div>
-                    <div className="bg-zinc-900 p-6 rounded-lg border border-zinc-800">
-                        <div className="text-white mb-3">
-                            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
-                            </svg>
-                        </div>
-                        <h3 className="text-base font-semibold text-white mb-2">Multiple Formats</h3>
-                        <p className="text-sm text-zinc-400">Receive files in all major formats for any platform</p>
-                    </div>
-                    <div className="bg-zinc-900 p-6 rounded-lg border border-zinc-800">
-                        <div className="text-white mb-3">
-                            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
-                            </svg>
-                        </div>
-                        <h3 className="text-base font-semibold text-white mb-2">Direct Communication</h3>
-                        <p className="text-sm text-zinc-400">Work directly with the engineer throughout the process</p>
-                    </div>
-                    <div className="bg-zinc-900 p-6 rounded-lg border border-zinc-800">
-                        <div className="text-white mb-3">
-                            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                            </svg>
-                        </div>
-                        <h3 className="text-base font-semibold text-white mb-2">100% Satisfaction Guarantee</h3>
-                        <p className="text-sm text-zinc-400">We won't stop until you're completely happy with the result</p>
-                    </div>
-                </div>
-            </div>
+            </section>
         </div>
     );
 };
