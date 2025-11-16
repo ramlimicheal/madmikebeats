@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mantra Beats - Premium Beats & Instrumentals for Artists</title>
+    <meta name="description" content="Discover high-quality, industry-ready beats and instrumentals from producer Mantra. Explore trap, lo-fi, R&B, drill, and more. Instant delivery with flexible licensing options." />
+    <meta name="keywords" content="beats, instrumentals, music production, trap beats, lo-fi beats, R&B beats, drill beats, beat store, music producer, Mantra" />
+    <meta name="author" content="Mantra" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mantrabeats.com/" />
+    <meta property="og:title" content="Mantra Beats - Premium Beats & Instrumentals for Artists" />
+    <meta property="og:description" content="Discover high-quality, industry-ready beats and instrumentals from producer Mantra. Explore trap, lo-fi, R&B, drill, and more." />
+    <meta property="og:image" content="https://mantrabeats.com/og-image.jpg" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://mantrabeats.com/" />
+    <meta property="twitter:title" content="Mantra Beats - Premium Beats & Instrumentals for Artists" />
+    <meta property="twitter:description" content="Discover high-quality, industry-ready beats and instrumentals from producer Mantra. Explore trap, lo-fi, R&B, drill, and more." />
+    <meta property="twitter:image" content="https://mantrabeats.com/og-image.jpg" />
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#09090b" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+      /* Custom scrollbar for a better dark mode experience */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #09090b;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #27272a;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #3f3f46;
+      }
+
+      /* Animated Grid Background */
+      .animated-grid-background {
+          --grid-size: 40px;
+          --dot-color: rgba(255, 255, 255, 0.07);
+          --dot-size: 1px;
+          background-image: 
+              linear-gradient(to right, var(--dot-color) var(--dot-size), transparent var(--dot-size)),
+              linear-gradient(to bottom, var(--dot-color) var(--dot-size), transparent var(--dot-size));
+          background-size: var(--grid-size) var(--grid-size);
+          position: relative;
+          overflow: hidden;
+      }
+
+      .animated-grid-background::before {
+          content: "";
+          position: absolute;
+          top: -50%;
+          left: -50%;
+          width: 200%;
+          height: 200%;
+          background: radial-gradient(
+              circle,
+              rgba(168, 85, 247, 0.1) 0%,
+              rgba(168, 85, 247, 0) 35%
+          );
+          animation: move-spotlight 15s linear infinite;
+      }
+      
+      @keyframes move-spotlight {
+          0% { transform: translate(25%, 25%); }
+          25% { transform: translate(75%, 25%); }
+          50% { transform: translate(75%, 75%); }
+          75% { transform: translate(25%, 75%); }
+          100% { transform: translate(25%, 25%); }
+      }
+
+      /* Shine Border Animation */
+      .shine-border {
+        position: absolute;
+        inset: 0px;
+        pointer-events: none;
+        border-radius: inherit;
+        -webkit-mask: 
+          radial-gradient(farthest-side, white 0, transparent 0) 50% 50% / 100% 100%, 
+          linear-gradient(white, white) content-box,
+          linear-gradient(white, white);
+        mask: 
+          radial-gradient(farthest-side, white 0, transparent 0) 50% 50% / 100% 100%,
+          linear-gradient(white, white) content-box,
+          linear-gradient(white, white);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+      }
+      .shine-border::after {
+        content: "";
+        position: absolute;
+        inset: -2px; /* controls border thickness */
+        z-index: -1;
+        border-radius: inherit;
+        background: conic-gradient(from 90deg at 50% 50%, var(--shine-color-1) 0%, var(--shine-color-2) 50%, var(--shine-color-3) 100%);
+        animation: shine-slide 4s linear infinite;
+      }
+
+      @keyframes shine-slide {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.6"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-zinc-950 text-zinc-50">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
